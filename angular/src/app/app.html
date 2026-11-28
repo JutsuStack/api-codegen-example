@@ -1,0 +1,45 @@
+<main>
+  <h1>&#64;jutsustack/api-codegen · Angular</h1>
+  <p class="hint">Signals on Angular HttpClient, generated from postman/dummyjson.postman_collection.json · {{ pending() }} request(s) in flight</p>
+
+  <section class="card">
+    <h2>GET /products/{{ id() }}</h2>
+    @if (product.data(); as p) {
+      <p>#{{ p.id }} {{ p.title }} · {{ '$' + p.price }}</p>
+    }
+    @if (product.isLoading()) {
+      <p class="muted">Loading…</p>
+    }
+    <div class="row">
+      <button (click)="id.set(id() + 1)">Next product</button>
+      <button class="secondary" (click)="product.refetch()">Refetch</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>GET /products/0</h2>
+    @if (notFound(); as e) {
+      <p class="error">{{ e.status }}: {{ e.data.message }}</p>
+    }
+    @if (missing.isLoading()) {
+      <p class="muted">Loading…</p>
+    }
+  </section>
+
+  <section class="card">
+    <h2>POST /auth/login</h2>
+    <form class="row" (submit)="submit($event)">
+      <input [value]="password()" (input)="password.set($any($event.target).value)" aria-label="password" />
+      <button [disabled]="login.isLoading()">Log in</button>
+      <button type="button" class="secondary" (click)="password.set('wrong')">Use a wrong password</button>
+    </form>
+    @if (failed(); as f) {
+      <p class="error">{{ f.status }}: {{ f.data.message }}</p>
+    } @else if (login.error(); as e) {
+      <p class="error">{{ message(e) }}</p>
+    }
+    @if (me.data(); as user) {
+      <p class="ok">GET /auth/me → {{ user.email }}</p>
+    }
+  </section>
+</main>

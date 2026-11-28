@@ -1,0 +1,16 @@
+{
+  "$schema": "./node_modules/@jutsustack/api-codegen/schema/config.schema.json",
+  "project": "node",
+  "framework": "none",
+  "httpClient": "fetch",
+  "output": "src/api",
+  "sources": [
+    {
+      "id": "dummyjson",
+      "type": "auto",
+      "path": "../postman/dummyjson.postman_collection.json"
+    }
+  ],
+  "groupBy": "folder",
+  "importExtension": ".js"
+}

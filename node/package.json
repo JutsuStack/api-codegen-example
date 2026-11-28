@@ -1,0 +1,16 @@
+{
+  "name": "api-codegen-node-example",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "api": "jutsu-api",
+    "api:check": "jutsu-api check",
+    "build": "tsc",
+    "start": "node dist/main.js"
+  },
+  "devDependencies": {
+    "@jutsustack/api-codegen": "^0.2.1",
+    "@types/node": "^22.20.7",
+    "typescript": "^5.9.3"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "$schema": "./node_modules/@jutsustack/api-codegen/schema/config.schema.json",
+  "project": "next",
+  "framework": "next",
+  "httpClient": "fetch",
+  "output": "src/lib/api",
+  "sources": [
+    {
+      "id": "dummyjson",
+      "type": "auto",
+      "path": "../postman/dummyjson.postman_collection.json"
+    }
+  ],
+  "groupBy": "folder"
+}

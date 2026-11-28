@@ -1,0 +1,15 @@
+{
+  "$schema": "./node_modules/@jutsustack/api-codegen/schema/config.schema.json",
+  "project": "angular",
+  "framework": "angular",
+  "httpClient": "angular",
+  "output": "src/app/api",
+  "sources": [
+    {
+      "id": "dummyjson",
+      "type": "auto",
+      "path": "../postman/dummyjson.postman_collection.json"
+    }
+  ],
+  "groupBy": "folder"
+}

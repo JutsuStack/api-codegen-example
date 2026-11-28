@@ -1,0 +1,2287 @@
+{
+  "format": "jutsu-api-collection",
+  "version": 1,
+  "generator": "@jutsustack/api-codegen@0.2.1",
+  "project": "solid",
+  "servers": [
+    "https://dummyjson.com"
+  ],
+  "sources": [
+    {
+      "id": "dummyjson",
+      "kind": "postman",
+      "hash": "ad222e98f9f9e0b959a3d40fd058603a08082c7609fd5844d71aa507c370b944",
+      "operations": 17,
+      "title": "DummyJSON Shop"
+    }
+  ],
+  "models": {},
+  "groups": [
+    {
+      "key": "auth",
+      "name": "Auth",
+      "operations": [
+        {
+          "key": "POST /auth/login",
+          "name": "login",
+          "typeName": "Login",
+          "method": "POST",
+          "path": "/auth/login",
+          "pathParams": [],
+          "query": [],
+          "headers": [],
+          "responses": [
+            {
+              "status": 200,
+              "kind": "json",
+              "description": "200 OK",
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "accessToken": {
+                    "type": "string"
+                  },
+                  "refreshToken": {
+                    "type": "string"
+                  },
+                  "id": {
+                    "type": "integer"
+                  },
+                  "username": {
+                    "type": "string"
+                  },
+                  "email": {
+                    "type": "string"
+                  },
+                  "firstName": {
+                    "type": "string"
+                  },
+                  "lastName": {
+                    "type": "string"
+                  },
+                  "gender": {
+                    "type": "string"
+                  },
+                  "image": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "accessToken",
+                  "refreshToken",
+                  "id",
+                  "username",
+                  "email",
+                  "firstName",
+                  "lastName",
+                  "gender",
+                  "image"
+                ]
+              }
+            },
+            {
+              "status": 400,
+              "kind": "json",
+              "description": "400 Bad Request",
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "message": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "message"
+                ]
+              }
+            }
+          ],
+          "auth": "none",
+          "origins": [
+            "dummyjson › Auth › Login - Success",
+            "dummyjson › Auth › Login - Invalid credentials"
+          ],
+          "body": {
+            "kind": "json",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "username": {
+                  "type": "string"
+                },
+                "password": {
+                  "type": "string"
+                },
+                "expiresInMins": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "username",
+                "password"
+              ]
+            },
+            "required": true
+          },
+          "summary": "Login"
+        },
+        {
+          "key": "GET /auth/me",
+          "name": "getCurrentUser",
+          "typeName": "GetCurrentUser",
+          "method": "GET",
+          "path": "/auth/me",
+          "pathParams": [],
+          "query": [],
+          "headers": [],
+          "responses": [
+            {
+              "status": 200,
+              "kind": "json",
+              "description": "200 OK",
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "integer"
+                  },
+                  "firstName": {
+                    "type": "string"
+                  },
+                  "lastName": {
+                    "type": "string"
+                  },
+                  "maidenName": {
+                    "type": "string"
+                  },
+                  "age": {
+                    "type": "integer"
+                  },
+                  "gender": {
+                    "type": "string"
+                  },
+                  "email": {
+                    "type": "string"
+                  },
+                  "phone": {
+                    "type": "string"
+                  },
+                  "username": {
+                    "type": "string"
+                  },
+                  "password": {
+                    "type": "string"
+                  },
+                  "birthDate": {
+                    "type": "string"
+                  },
+                  "image": {
+                    "type": "string"
+                  },
+                  "bloodGroup": {
+                    "type": "string"
+                  },
+                  "height": {
+                    "type": "number"
+                  },
+                  "weight": {
+                    "type": "number"
+                  },
+                  "eyeColor": {
+                    "type": "string"
+                  },
+                  "hair": {
+                    "type": "object",
+                    "properties": {
+                      "color": {
+                        "type": "string"
+                      },
+                      "type": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "color",
+                      "type"
+                    ]
+                  },
+                  "ip": {
+                    "type": "string"
+                  },
+                  "address": {
+                    "type": "object",
+                    "properties": {
+                      "address": {
+                        "type": "string"
+                      },
+                      "city": {
+                        "type": "string"
+                      },
+                      "state": {
+                        "type": "string"
+                      },
+                      "stateCode": {
+                        "type": "string"
+                      },
+                      "postalCode": {
+                        "type": "string"
+                      },
+                      "coordinates": {
+                        "type": "object",
+                        "properties": {
+                          "lat": {
+                            "type": "number"
+                          },
+                          "lng": {
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "lat",
+                          "lng"
+                        ]
+                      },
+                      "country": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "address",
+                      "city",
+                      "state",
+                      "stateCode",
+                      "postalCode",
+                      "coordinates",
+                      "country"
+                    ]
+                  },
+                  "macAddress": {
+                    "type": "string"
+                  },
+                  "university": {
+                    "type": "string"
+                  },
+                  "bank": {
+                    "type": "object",
+                    "properties": {
+                      "cardExpire": {
+                        "type": "string"
+                      },
+                      "cardNumber": {
+                        "type": "string"
+                      },
+                      "cardType": {
+                        "type": "string"
+                      },
+                      "currency": {
+                        "type": "string"
+                      },
+                      "iban": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "cardExpire",
+                      "cardNumber",
+                      "cardType",
+                      "currency",
+                      "iban"
+                    ]
+                  },
+                  "company": {
+                    "type": "object",
+                    "properties": {
+                      "department": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "title": {
+                        "type": "string"
+                      },
+                      "address": {
+                        "type": "object",
+                        "properties": {
+                          "address": {
+                            "type": "string"
+                          },
+                          "city": {
+                            "type": "string"
+                          },
+                          "state": {
+                            "type": "string"
+                          },
+                          "stateCode": {
+                            "type": "string"
+                          },
+                          "postalCode": {
+                            "type": "string"
+                          },
+                          "coordinates": {
+                            "type": "object",
+                            "properties": {
+                              "lat": {
+                                "type": "number"
+                              },
+                              "lng": {
+                                "type": "number"
+                              }
+                            },
+                            "required": [
+                              "lat",
+                              "lng"
+                            ]
+                          },
+                          "country": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "address",
+                          "city",
+                          "state",
+                          "stateCode",
+                          "postalCode",
+                          "coordinates",
+                          "country"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "department",
+                      "name",
+                      "title",
+                      "address"
+                    ]
+                  },
+                  "ein": {
+                    "type": "string"
+                  },
+                  "ssn": {
+                    "type": "string"
+                  },
+                  "userAgent": {
+                    "type": "string"
+                  },
+                  "crypto": {
+                    "type": "object",
+                    "properties": {
+                      "coin": {
+                        "type": "string"
+                      },
+                      "wallet": {
+                        "type": "string"
+                      },
+                      "network": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "coin",
+                      "wallet",
+                      "network"
+                    ]
+                  },
+                  "role": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "id",
+                  "firstName",
+                  "lastName",
+                  "maidenName",
+                  "age",
+                  "gender",
+                  "email",
+                  "phone",
+                  "username",
+                  "password",
+                  "birthDate",
+                  "image",
+                  "bloodGroup",
+                  "height",
+                  "weight",
+                  "eyeColor",
+                  "hair",
+                  "ip",
+                  "address",
+                  "macAddress",
+                  "university",
+                  "bank",
+                  "company",
+                  "ein",
+                  "ssn",
+                  "userAgent",
+                  "crypto",
+                  "role"
+                ]
+              }
+            },
+            {
+              "status": 401,
+              "kind": "json",
+              "description": "401 Unauthorized",
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "message": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "message"
+                ]
+              }
+            }
+          ],
+          "auth": "inherit",
+          "origins": [
+            "dummyjson › Auth › Get current user",
+            "dummyjson › Auth › Get current user - No token"
+          ],
+          "summary": "Get current user"
+        },
+        {
+          "key": "POST /auth/refresh",
+          "name": "refreshSession",
+          "typeName": "RefreshSession",
+          "method": "POST",
+          "path": "/auth/refresh",
+          "pathParams": [],
+          "query": [],
+          "headers": [],
+          "responses": [
+            {
+              "status": 200,
+              "kind": "json",
+              "description": "200 OK",
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "accessToken": {
+                    "type": "string"
+                  },
+                  "refreshToken": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "accessToken",
+                  "refreshToken"
+                ]
+              }
+            }
+          ],
+          "auth": "none",
+          "origins": [
+            "dummyjson › Auth › Refresh session"
+          ],
+          "body": {
+            "kind": "json",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "refreshToken": {
+                  "type": "unknown"
+                },
+                "expiresInMins": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "refreshToken",
+                "expiresInMins"
+              ]
+            },
+            "required": true
+          },
+          "summary": "Refresh session"
+        }
+      ]
+    },
+    {
+      "key": "products",
+      "name": "Products",
+      "operations": [
+        {
+          "key": "GET /products",
+          "name": "listProducts",
+          "typeName": "ListProducts",
+          "method": "GET",
+          "path": "/products",
+          "pathParams": [],
+          "query": [
+            {
+              "name": "limit",
+              "wireName": "limit",
+              "required": false,
+              "schema": {
+                "type": "integer"
+              }
+            },
+            {
+              "name": "skip",
+              "wireName": "skip",
+              "required": false,
+              "schema": {
+                "type": "integer"
+              }
+            }
+          ],
+          "headers": [],
+          "responses": [
+            {
+              "status": 200,
+              "kind": "json",
+              "description": "200 OK",
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "products": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "integer"
+                        },
+                        "title": {
+                          "type": "string"
+                        },
+                        "description": {
+                          "type": "string"
+                        },
+                        "category": {
+                          "type": "string"
+                        },
+                        "price": {
+                          "type": "number"
+                        },
+                        "discountPercentage": {
+                          "type": "number"
+                        },
+                        "rating": {
+                          "type": "number"
+                        },
+                        "stock": {
+                          "type": "integer"
+                        },
+                        "tags": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "brand": {
+                          "type": "string"
+                        },
+                        "sku": {
+                          "type": "string"
+                        },
+                        "weight": {
+                          "type": "integer"
+                        },
+                        "dimensions": {
+                          "type": "object",
+                          "properties": {
+                            "width": {
+                              "type": "number"
+                            },
+                            "height": {
+                              "type": "number"
+                            },
+                            "depth": {
+                              "type": "number"
+                            }
+                          },
+                          "required": [
+                            "width",
+                            "height",
+                            "depth"
+                          ]
+                        },
+                        "warrantyInformation": {
+                          "type": "string"
+                        },
+                        "shippingInformation": {
+                          "type": "string"
+                        },
+                        "availabilityStatus": {
+                          "type": "string"
+                        },
+                        "reviews": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "rating": {
+                                "type": "integer"
+                              },
+                              "comment": {
+                                "type": "string"
+                              },
+                              "date": {
+                                "type": "string"
+                              },
+                              "reviewerName": {
+                                "type": "string"
+                              },
+                              "reviewerEmail": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "rating",
+                              "comment",
+                              "date",
+                              "reviewerName",
+                              "reviewerEmail"
+                            ]
+                          }
+                        },
+                        "returnPolicy": {
+                          "type": "string"
+                        },
+                        "minimumOrderQuantity": {
+                          "type": "integer"
+                        },
+                        "meta": {
+                          "type": "object",
+                          "properties": {
+                            "createdAt": {
+                              "type": "string"
+                            },
+                            "updatedAt": {
+                              "type": "string"
+                            },
+                            "barcode": {
+                              "type": "string"
+                            },
+                            "qrCode": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "createdAt",
+                            "updatedAt",
+                            "barcode",
+                            "qrCode"
+                          ]
+                        },
+                        "images": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "thumbnail": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "title",
+                        "description",
+                        "category",
+                        "price",
+                        "discountPercentage",
+                        "rating",
+                        "stock",
+                        "tags",
+                        "brand",
+                        "sku",
+                        "weight",
+                        "dimensions",
+                        "warrantyInformation",
+                        "shippingInformation",
+                        "availabilityStatus",
+                        "reviews",
+                        "returnPolicy",
+                        "minimumOrderQuantity",
+                        "meta",
+                        "images",
+                        "thumbnail"
+                      ]
+                    }
+                  },
+                  "total": {
+                    "type": "integer"
+                  },
+                  "skip": {
+                    "type": "integer"
+                  },
+                  "limit": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "products",
+                  "total",
+                  "skip",
+                  "limit"
+                ]
+              }
+            }
+          ],
+          "auth": "inherit",
+          "origins": [
+            "dummyjson › Products › List products"
+          ],
+          "summary": "List products"
+        },
+        {
+          "key": "GET /products/search",
+          "name": "searchProducts",
+          "typeName": "SearchProducts",
+          "method": "GET",
+          "path": "/products/search",
+          "pathParams": [],
+          "query": [
+            {
+              "name": "q",
+              "wireName": "q",
+              "required": false,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "limit",
+              "wireName": "limit",
+              "required": false,
+              "schema": {
+                "type": "integer"
+              }
+            }
+          ],
+          "headers": [],
+          "responses": [
+            {
+              "status": 200,
+              "kind": "json",
+              "description": "200 OK",
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "products": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "integer"
+                        },
+                        "title": {
+                          "type": "string"
+                        },
+                        "description": {
+                          "type": "string"
+                        },
+                        "category": {
+                          "type": "string"
+                        },
+                        "price": {
+                          "type": "number"
+                        },
+                        "discountPercentage": {
+                          "type": "number"
+                        },
+                        "rating": {
+                          "type": "number"
+                        },
+                        "stock": {
+                          "type": "integer"
+                        },
+                        "tags": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "brand": {
+                          "type": "string"
+                        },
+                        "sku": {
+                          "type": "string"
+                        },
+                        "weight": {
+                          "type": "integer"
+                        },
+                        "dimensions": {
+                          "type": "object",
+                          "properties": {
+                            "width": {
+                              "type": "number"
+                            },
+                            "height": {
+                              "type": "number"
+                            },
+                            "depth": {
+                              "type": "number"
+                            }
+                          },
+                          "required": [
+                            "width",
+                            "height",
+                            "depth"
+                          ]
+                        },
+                        "warrantyInformation": {
+                          "type": "string"
+                        },
+                        "shippingInformation": {
+                          "type": "string"
+                        },
+                        "availabilityStatus": {
+                          "type": "string"
+                        },
+                        "reviews": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "rating": {
+                                "type": "integer"
+                              },
+                              "comment": {
+                                "type": "string"
+                              },
+                              "date": {
+                                "type": "string"
+                              },
+                              "reviewerName": {
+                                "type": "string"
+                              },
+                              "reviewerEmail": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "rating",
+                              "comment",
+                              "date",
+                              "reviewerName",
+                              "reviewerEmail"
+                            ]
+                          }
+                        },
+                        "returnPolicy": {
+                          "type": "string"
+                        },
+                        "minimumOrderQuantity": {
+                          "type": "integer"
+                        },
+                        "meta": {
+                          "type": "object",
+                          "properties": {
+                            "createdAt": {
+                              "type": "string"
+                            },
+                            "updatedAt": {
+                              "type": "string"
+                            },
+                            "barcode": {
+                              "type": "string"
+                            },
+                            "qrCode": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "createdAt",
+                            "updatedAt",
+                            "barcode",
+                            "qrCode"
+                          ]
+                        },
+                        "images": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "thumbnail": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "title",
+                        "description",
+                        "category",
+                        "price",
+                        "discountPercentage",
+                        "rating",
+                        "stock",
+                        "tags",
+                        "brand",
+                        "sku",
+                        "weight",
+                        "dimensions",
+                        "warrantyInformation",
+                        "shippingInformation",
+                        "availabilityStatus",
+                        "reviews",
+                        "returnPolicy",
+                        "minimumOrderQuantity",
+                        "meta",
+                        "images",
+                        "thumbnail"
+                      ]
+                    }
+                  },
+                  "total": {
+                    "type": "integer"
+                  },
+                  "skip": {
+                    "type": "integer"
+                  },
+                  "limit": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "products",
+                  "total",
+                  "skip",
+                  "limit"
+                ]
+              }
+            }
+          ],
+          "auth": "inherit",
+          "origins": [
+            "dummyjson › Products › Search products"
+          ],
+          "summary": "Search products"
+        },
+        {
+          "key": "GET /products/{}",
+          "name": "getProduct",
+          "typeName": "GetProduct",
+          "method": "GET",
+          "path": "/products/:id",
+          "pathParams": [
+            {
+              "name": "id",
+              "wireName": "id",
+              "required": true,
+              "schema": {
+                "type": "string"
+              },
+              "description": "Product id"
+            }
+          ],
+          "query": [],
+          "headers": [],
+          "responses": [
+            {
+              "status": 200,
+              "kind": "json",
+              "description": "200 OK",
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "integer"
+                  },
+                  "title": {
+                    "type": "string"
+                  },
+                  "description": {
+                    "type": "string"
+                  },
+                  "category": {
+                    "type": "string"
+                  },
+                  "price": {
+                    "type": "number"
+                  },
+                  "discountPercentage": {
+                    "type": "number"
+                  },
+                  "rating": {
+                    "type": "number"
+                  },
+                  "stock": {
+                    "type": "integer"
+                  },
+                  "tags": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "brand": {
+                    "type": "string"
+                  },
+                  "sku": {
+                    "type": "string"
+                  },
+                  "weight": {
+                    "type": "integer"
+                  },
+                  "dimensions": {
+                    "type": "object",
+                    "properties": {
+                      "width": {
+                        "type": "number"
+                      },
+                      "height": {
+                        "type": "number"
+                      },
+                      "depth": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "width",
+                      "height",
+                      "depth"
+                    ]
+                  },
+                  "warrantyInformation": {
+                    "type": "string"
+                  },
+                  "shippingInformation": {
+                    "type": "string"
+                  },
+                  "availabilityStatus": {
+                    "type": "string"
+                  },
+                  "reviews": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "rating": {
+                          "type": "integer"
+                        },
+                        "comment": {
+                          "type": "string"
+                        },
+                        "date": {
+                          "type": "string"
+                        },
+                        "reviewerName": {
+                          "type": "string"
+                        },
+                        "reviewerEmail": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "rating",
+                        "comment",
+                        "date",
+                        "reviewerName",
+                        "reviewerEmail"
+                      ]
+                    }
+                  },
+                  "returnPolicy": {
+                    "type": "string"
+                  },
+                  "minimumOrderQuantity": {
+                    "type": "integer"
+                  },
+                  "meta": {
+                    "type": "object",
+                    "properties": {
+                      "createdAt": {
+                        "type": "string"
+                      },
+                      "updatedAt": {
+                        "type": "string"
+                      },
+                      "barcode": {
+                        "type": "string"
+                      },
+                      "qrCode": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "createdAt",
+                      "updatedAt",
+                      "barcode",
+                      "qrCode"
+                    ]
+                  },
+                  "images": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "thumbnail": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "id",
+                  "title",
+                  "description",
+                  "category",
+                  "price",
+                  "discountPercentage",
+                  "rating",
+                  "stock",
+                  "tags",
+                  "brand",
+                  "sku",
+                  "weight",
+                  "dimensions",
+                  "warrantyInformation",
+                  "shippingInformation",
+                  "availabilityStatus",
+                  "reviews",
+                  "returnPolicy",
+                  "minimumOrderQuantity",
+                  "meta",
+                  "images",
+                  "thumbnail"
+                ]
+              }
+            },
+            {
+              "status": 404,
+              "kind": "json",
+              "description": "404 Not Found",
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "message": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "message"
+                ]
+              }
+            }
+          ],
+          "auth": "inherit",
+          "origins": [
+            "dummyjson › Products › Get product",
+            "dummyjson › Products › Get product - Not found"
+          ],
+          "summary": "Get product"
+        },
+        {
+          "key": "GET /products/category/{}",
+          "name": "productsByCategory",
+          "typeName": "ProductsByCategory",
+          "method": "GET",
+          "path": "/products/category/:category",
+          "pathParams": [
+            {
+              "name": "category",
+              "wireName": "category",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            }
+          ],
+          "query": [],
+          "headers": [],
+          "responses": [
+            {
+              "status": 200,
+              "kind": "json",
+              "description": "200 OK",
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "products": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "integer"
+                        },
+                        "title": {
+                          "type": "string"
+                        },
+                        "description": {
+                          "type": "string"
+                        },
+                        "category": {
+                          "type": "string"
+                        },
+                        "price": {
+                          "type": "number"
+                        },
+                        "discountPercentage": {
+                          "type": "number"
+                        },
+                        "rating": {
+                          "type": "number"
+                        },
+                        "stock": {
+                          "type": "integer"
+                        },
+                        "tags": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "brand": {
+                          "type": "string"
+                        },
+                        "sku": {
+                          "type": "string"
+                        },
+                        "weight": {
+                          "type": "integer"
+                        },
+                        "dimensions": {
+                          "type": "object",
+                          "properties": {
+                            "width": {
+                              "type": "number"
+                            },
+                            "height": {
+                              "type": "number"
+                            },
+                            "depth": {
+                              "type": "number"
+                            }
+                          },
+                          "required": [
+                            "width",
+                            "height",
+                            "depth"
+                          ]
+                        },
+                        "warrantyInformation": {
+                          "type": "string"
+                        },
+                        "shippingInformation": {
+                          "type": "string"
+                        },
+                        "availabilityStatus": {
+                          "type": "string"
+                        },
+                        "reviews": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "rating": {
+                                "type": "integer"
+                              },
+                              "comment": {
+                                "type": "string"
+                              },
+                              "date": {
+                                "type": "string"
+                              },
+                              "reviewerName": {
+                                "type": "string"
+                              },
+                              "reviewerEmail": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "rating",
+                              "comment",
+                              "date",
+                              "reviewerName",
+                              "reviewerEmail"
+                            ]
+                          }
+                        },
+                        "returnPolicy": {
+                          "type": "string"
+                        },
+                        "minimumOrderQuantity": {
+                          "type": "integer"
+                        },
+                        "meta": {
+                          "type": "object",
+                          "properties": {
+                            "createdAt": {
+                              "type": "string"
+                            },
+                            "updatedAt": {
+                              "type": "string"
+                            },
+                            "barcode": {
+                              "type": "string"
+                            },
+                            "qrCode": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "createdAt",
+                            "updatedAt",
+                            "barcode",
+                            "qrCode"
+                          ]
+                        },
+                        "images": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "thumbnail": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "title",
+                        "description",
+                        "category",
+                        "price",
+                        "discountPercentage",
+                        "rating",
+                        "stock",
+                        "tags",
+                        "brand",
+                        "sku",
+                        "weight",
+                        "dimensions",
+                        "warrantyInformation",
+                        "shippingInformation",
+                        "availabilityStatus",
+                        "reviews",
+                        "returnPolicy",
+                        "minimumOrderQuantity",
+                        "meta",
+                        "images",
+                        "thumbnail"
+                      ]
+                    }
+                  },
+                  "total": {
+                    "type": "integer"
+                  },
+                  "skip": {
+                    "type": "integer"
+                  },
+                  "limit": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "products",
+                  "total",
+                  "skip",
+                  "limit"
+                ]
+              }
+            }
+          ],
+          "auth": "inherit",
+          "origins": [
+            "dummyjson › Products › Products by category"
+          ],
+          "summary": "Products by category"
+        },
+        {
+          "key": "POST /products/add",
+          "name": "addProduct",
+          "typeName": "AddProduct",
+          "method": "POST",
+          "path": "/products/add",
+          "pathParams": [],
+          "query": [],
+          "headers": [],
+          "responses": [
+            {
+              "status": 201,
+              "kind": "json",
+              "description": "201 Created",
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "integer"
+                  },
+                  "title": {
+                    "type": "string"
+                  },
+                  "price": {
+                    "type": "integer"
+                  },
+                  "category": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "id",
+                  "title",
+                  "price",
+                  "category"
+                ]
+              }
+            }
+          ],
+          "auth": "inherit",
+          "origins": [
+            "dummyjson › Products › Add product"
+          ],
+          "body": {
+            "kind": "json",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "price": {
+                  "type": "integer"
+                },
+                "category": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "title",
+                "price",
+                "category"
+              ]
+            },
+            "required": true
+          },
+          "summary": "Add product"
+        },
+        {
+          "key": "PUT /products/{}",
+          "name": "updateProduct",
+          "typeName": "UpdateProduct",
+          "method": "PUT",
+          "path": "/products/:id",
+          "pathParams": [
+            {
+              "name": "id",
+              "wireName": "id",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            }
+          ],
+          "query": [],
+          "headers": [],
+          "responses": [
+            {
+              "status": 200,
+              "kind": "json",
+              "description": "200 OK",
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "integer"
+                  },
+                  "title": {
+                    "type": "string"
+                  },
+                  "price": {
+                    "type": "integer"
+                  },
+                  "discountPercentage": {
+                    "type": "number"
+                  },
+                  "stock": {
+                    "type": "integer"
+                  },
+                  "rating": {
+                    "type": "number"
+                  },
+                  "images": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "thumbnail": {
+                    "type": "string"
+                  },
+                  "description": {
+                    "type": "string"
+                  },
+                  "brand": {
+                    "type": "string"
+                  },
+                  "category": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "id",
+                  "title",
+                  "price",
+                  "discountPercentage",
+                  "stock",
+                  "rating",
+                  "images",
+                  "thumbnail",
+                  "description",
+                  "brand",
+                  "category"
+                ]
+              }
+            },
+            {
+              "status": 404,
+              "kind": "json",
+              "description": "404 Not Found",
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "message": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "message"
+                ]
+              }
+            }
+          ],
+          "auth": "inherit",
+          "origins": [
+            "dummyjson › Products › Update product",
+            "dummyjson › Products › Update product - Not found"
+          ],
+          "body": {
+            "kind": "json",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "price": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "title"
+              ]
+            },
+            "required": true
+          },
+          "summary": "Update product"
+        },
+        {
+          "key": "PATCH /products/{}",
+          "name": "patchProductPrice",
+          "typeName": "PatchProductPrice",
+          "method": "PATCH",
+          "path": "/products/:id",
+          "pathParams": [
+            {
+              "name": "id",
+              "wireName": "id",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            }
+          ],
+          "query": [],
+          "headers": [],
+          "responses": [
+            {
+              "status": 200,
+              "kind": "json",
+              "description": "200 OK",
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "integer"
+                  },
+                  "title": {
+                    "type": "string"
+                  },
+                  "price": {
+                    "type": "integer"
+                  },
+                  "discountPercentage": {
+                    "type": "number"
+                  },
+                  "stock": {
+                    "type": "integer"
+                  },
+                  "rating": {
+                    "type": "number"
+                  },
+                  "images": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "thumbnail": {
+                    "type": "string"
+                  },
+                  "description": {
+                    "type": "string"
+                  },
+                  "brand": {
+                    "type": "string"
+                  },
+                  "category": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "id",
+                  "title",
+                  "price",
+                  "discountPercentage",
+                  "stock",
+                  "rating",
+                  "images",
+                  "thumbnail",
+                  "description",
+                  "brand",
+                  "category"
+                ]
+              }
+            }
+          ],
+          "auth": "inherit",
+          "origins": [
+            "dummyjson › Products › Patch product price"
+          ],
+          "body": {
+            "kind": "json",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "price": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "price"
+              ]
+            },
+            "required": true
+          },
+          "summary": "Patch product price"
+        },
+        {
+          "key": "DELETE /products/{}",
+          "name": "deleteProduct",
+          "typeName": "DeleteProduct",
+          "method": "DELETE",
+          "path": "/products/:id",
+          "pathParams": [
+            {
+              "name": "id",
+              "wireName": "id",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            }
+          ],
+          "query": [],
+          "headers": [],
+          "responses": [
+            {
+              "status": 200,
+              "kind": "json",
+              "description": "200 OK",
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "integer"
+                  },
+                  "title": {
+                    "type": "string"
+                  },
+                  "description": {
+                    "type": "string"
+                  },
+                  "category": {
+                    "type": "string"
+                  },
+                  "price": {
+                    "type": "number"
+                  },
+                  "discountPercentage": {
+                    "type": "number"
+                  },
+                  "rating": {
+                    "type": "number"
+                  },
+                  "stock": {
+                    "type": "integer"
+                  },
+                  "tags": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "brand": {
+                    "type": "string"
+                  },
+                  "sku": {
+                    "type": "string"
+                  },
+                  "weight": {
+                    "type": "integer"
+                  },
+                  "dimensions": {
+                    "type": "object",
+                    "properties": {
+                      "width": {
+                        "type": "number"
+                      },
+                      "height": {
+                        "type": "number"
+                      },
+                      "depth": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "width",
+                      "height",
+                      "depth"
+                    ]
+                  },
+                  "warrantyInformation": {
+                    "type": "string"
+                  },
+                  "shippingInformation": {
+                    "type": "string"
+                  },
+                  "availabilityStatus": {
+                    "type": "string"
+                  },
+                  "reviews": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "rating": {
+                          "type": "integer"
+                        },
+                        "comment": {
+                          "type": "string"
+                        },
+                        "date": {
+                          "type": "string"
+                        },
+                        "reviewerName": {
+                          "type": "string"
+                        },
+                        "reviewerEmail": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "rating",
+                        "comment",
+                        "date",
+                        "reviewerName",
+                        "reviewerEmail"
+                      ]
+                    }
+                  },
+                  "returnPolicy": {
+                    "type": "string"
+                  },
+                  "minimumOrderQuantity": {
+                    "type": "integer"
+                  },
+                  "meta": {
+                    "type": "object",
+                    "properties": {
+                      "createdAt": {
+                        "type": "string"
+                      },
+                      "updatedAt": {
+                        "type": "string"
+                      },
+                      "barcode": {
+                        "type": "string"
+                      },
+                      "qrCode": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "createdAt",
+                      "updatedAt",
+                      "barcode",
+                      "qrCode"
+                    ]
+                  },
+                  "images": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "thumbnail": {
+                    "type": "string"
+                  },
+                  "isDeleted": {
+                    "type": "boolean"
+                  },
+                  "deletedOn": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "id",
+                  "title",
+                  "description",
+                  "category",
+                  "price",
+                  "discountPercentage",
+                  "rating",
+                  "stock",
+                  "tags",
+                  "brand",
+                  "sku",
+                  "weight",
+                  "dimensions",
+                  "warrantyInformation",
+                  "shippingInformation",
+                  "availabilityStatus",
+                  "reviews",
+                  "returnPolicy",
+                  "minimumOrderQuantity",
+                  "meta",
+                  "images",
+                  "thumbnail",
+                  "isDeleted",
+                  "deletedOn"
+                ]
+              }
+            }
+          ],
+          "auth": "inherit",
+          "origins": [
+            "dummyjson › Products › Delete product"
+          ],
+          "summary": "Delete product"
+        }
+      ]
+    },
+    {
+      "key": "users",
+      "name": "Users",
+      "operations": [
+        {
+          "key": "GET /users",
+          "name": "listUsers",
+          "typeName": "ListUsers",
+          "method": "GET",
+          "path": "/users",
+          "pathParams": [],
+          "query": [
+            {
+              "name": "limit",
+              "wireName": "limit",
+              "required": false,
+              "schema": {
+                "type": "integer"
+              }
+            },
+            {
+              "name": "select",
+              "wireName": "select",
+              "required": false,
+              "schema": {
+                "type": "string"
+              }
+            }
+          ],
+          "headers": [],
+          "responses": [
+            {
+              "status": 200,
+              "kind": "json",
+              "description": "200 OK",
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "users": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "integer"
+                        },
+                        "firstName": {
+                          "type": "string"
+                        },
+                        "lastName": {
+                          "type": "string"
+                        },
+                        "email": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "firstName",
+                        "lastName",
+                        "email"
+                      ]
+                    }
+                  },
+                  "total": {
+                    "type": "integer"
+                  },
+                  "skip": {
+                    "type": "integer"
+                  },
+                  "limit": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "users",
+                  "total",
+                  "skip",
+                  "limit"
+                ]
+              }
+            }
+          ],
+          "auth": "inherit",
+          "origins": [
+            "dummyjson › Users › List users"
+          ],
+          "summary": "List users"
+        },
+        {
+          "key": "GET /users/{}",
+          "name": "getUser",
+          "typeName": "GetUser",
+          "method": "GET",
+          "path": "/users/:userId",
+          "pathParams": [
+            {
+              "name": "userId",
+              "wireName": "userId",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            }
+          ],
+          "query": [],
+          "headers": [],
+          "responses": [
+            {
+              "status": 200,
+              "kind": "json",
+              "description": "200 OK",
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "integer"
+                  },
+                  "firstName": {
+                    "type": "string"
+                  },
+                  "lastName": {
+                    "type": "string"
+                  },
+                  "maidenName": {
+                    "type": "string"
+                  },
+                  "age": {
+                    "type": "integer"
+                  },
+                  "gender": {
+                    "type": "string"
+                  },
+                  "email": {
+                    "type": "string"
+                  },
+                  "phone": {
+                    "type": "string"
+                  },
+                  "username": {
+                    "type": "string"
+                  },
+                  "password": {
+                    "type": "string"
+                  },
+                  "birthDate": {
+                    "type": "string"
+                  },
+                  "image": {
+                    "type": "string"
+                  },
+                  "bloodGroup": {
+                    "type": "string"
+                  },
+                  "height": {
+                    "type": "number"
+                  },
+                  "weight": {
+                    "type": "number"
+                  },
+                  "eyeColor": {
+                    "type": "string"
+                  },
+                  "hair": {
+                    "type": "object",
+                    "properties": {
+                      "color": {
+                        "type": "string"
+                      },
+                      "type": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "color",
+                      "type"
+                    ]
+                  },
+                  "ip": {
+                    "type": "string"
+                  },
+                  "address": {
+                    "type": "object",
+                    "properties": {
+                      "address": {
+                        "type": "string"
+                      },
+                      "city": {
+                        "type": "string"
+                      },
+                      "state": {
+                        "type": "string"
+                      },
+                      "stateCode": {
+                        "type": "string"
+                      },
+                      "postalCode": {
+                        "type": "string"
+                      },
+                      "coordinates": {
+                        "type": "object",
+                        "properties": {
+                          "lat": {
+                            "type": "number"
+                          },
+                          "lng": {
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "lat",
+                          "lng"
+                        ]
+                      },
+                      "country": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "address",
+                      "city",
+                      "state",
+                      "stateCode",
+                      "postalCode",
+                      "coordinates",
+                      "country"
+                    ]
+                  },
+                  "macAddress": {
+                    "type": "string"
+                  },
+                  "university": {
+                    "type": "string"
+                  },
+                  "bank": {
+                    "type": "object",
+                    "properties": {
+                      "cardExpire": {
+                        "type": "string"
+                      },
+                      "cardNumber": {
+                        "type": "string"
+                      },
+                      "cardType": {
+                        "type": "string"
+                      },
+                      "currency": {
+                        "type": "string"
+                      },
+                      "iban": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "cardExpire",
+                      "cardNumber",
+                      "cardType",
+                      "currency",
+                      "iban"
+                    ]
+                  },
+                  "company": {
+                    "type": "object",
+                    "properties": {
+                      "department": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "title": {
+                        "type": "string"
+                      },
+                      "address": {
+                        "type": "object",
+                        "properties": {
+                          "address": {
+                            "type": "string"
+                          },
+                          "city": {
+                            "type": "string"
+                          },
+                          "state": {
+                            "type": "string"
+                          },
+                          "stateCode": {
+                            "type": "string"
+                          },
+                          "postalCode": {
+                            "type": "string"
+                          },
+                          "coordinates": {
+                            "type": "object",
+                            "properties": {
+                              "lat": {
+                                "type": "number"
+                              },
+                              "lng": {
+                                "type": "number"
+                              }
+                            },
+                            "required": [
+                              "lat",
+                              "lng"
+                            ]
+                          },
+                          "country": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "address",
+                          "city",
+                          "state",
+                          "stateCode",
+                          "postalCode",
+                          "coordinates",
+                          "country"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "department",
+                      "name",
+                      "title",
+                      "address"
+                    ]
+                  },
+                  "ein": {
+                    "type": "string"
+                  },
+                  "ssn": {
+                    "type": "string"
+                  },
+                  "userAgent": {
+                    "type": "string"
+                  },
+                  "crypto": {
+                    "type": "object",
+                    "properties": {
+                      "coin": {
+                        "type": "string"
+                      },
+                      "wallet": {
+                        "type": "string"
+                      },
+                      "network": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "coin",
+                      "wallet",
+                      "network"
+                    ]
+                  },
+                  "role": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "id",
+                  "firstName",
+                  "lastName",
+                  "maidenName",
+                  "age",
+                  "gender",
+                  "email",
+                  "phone",
+                  "username",
+                  "password",
+                  "birthDate",
+                  "image",
+                  "bloodGroup",
+                  "height",
+                  "weight",
+                  "eyeColor",
+                  "hair",
+                  "ip",
+                  "address",
+                  "macAddress",
+                  "university",
+                  "bank",
+                  "company",
+                  "ein",
+                  "ssn",
+                  "userAgent",
+                  "crypto",
+                  "role"
+                ]
+              }
+            }
+          ],
+          "auth": "inherit",
+          "origins": [
+            "dummyjson › Users › Get user"
+          ],
+          "summary": "Get user"
+        }
+      ]
+    }
+  ],
+  "warnings": []
+}

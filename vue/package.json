@@ -1,0 +1,26 @@
+{
+  "name": "api-codegen-vue-example",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vue-tsc -b && vite build",
+    "preview": "vite preview",
+    "api": "jutsu-api",
+    "api:check": "jutsu-api check"
+  },
+  "dependencies": {
+    "axios": "^1.21.1",
+    "vue": "^3.5.46"
+  },
+  "devDependencies": {
+    "@jutsustack/api-codegen": "^0.2.1",
+    "@types/node": "^26.6.6",
+    "@vitejs/plugin-vue": "^6.0.11",
+    "@vue/tsconfig": "^0.9.1",
+    "typescript": "~6.0.3",
+    "vite": "^8.4.0",
+    "vue-tsc": "^3.3.14"
+  }
+}

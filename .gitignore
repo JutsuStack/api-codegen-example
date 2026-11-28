@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.next/
+.angular/
+.jutsu-api/
+*.tsbuildinfo
+.DS_Store
+.env
+.env.*
